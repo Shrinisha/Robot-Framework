@@ -1,0 +1,2263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.7 on win32)" generated="2026-12-06T16:59:27.361751" rpa="false" schemaversion="5">
+<suite id="s1" name="Test1 singleproduct" source="C:\Users\Vishnu Ram T K\Desktop\Shrinisha\Ecom Automation\tests\Test1_singleproduct.robot">
+<test id="s1-t1" name="Customer buys One product" line="14">
+<kw name="The Shop is Open" owner="business_keywords" type="SETUP">
+<kw name="Open Application" owner="browser">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:27.784042" level="INFO">Opening browser 'chrome' to base url 'http://www.advantageonlineshopping.com/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-06T16:59:27.783834" elapsed="3.436873"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.221027" elapsed="0.030527"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.251797" elapsed="0.001837"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.255052" elapsed="0.023640"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.254421" elapsed="0.024364"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.253981" elapsed="0.024889"/>
+</kw>
+<doc>Opens the application in a browser and maximizes the window.</doc>
+<status status="PASS" start="2026-12-06T16:59:27.782992" elapsed="3.495941"/>
+</kw>
+<doc>Opens the application and verifies that the shop is open.</doc>
+<status status="PASS" start="2026-12-06T16:59:27.782668" elapsed="3.496323"/>
+</kw>
+<kw name="Customer Registers a new Account" owner="business_keywords">
+<kw name="Read Csv Row" owner="TestData">
+<msg time="2026-12-06T16:59:31.281823" level="INFO">${person} = {'data_id': 'U_DEFAULT', 'username': 'Usha1041', 'email': 'ush@hotmail.com', 'password': 'Shruti1!', 'firstname': 'Usha', 'lastname': 'Srinivasan', 'phone_number': '11111111', 'country': 'Albania', 'c...</msg>
+<var>${person}</var>
+<arg>register.csv</arg>
+<arg>${user_data_id}</arg>
+<doc>Returns the first row of ``file_name`` for ``data_id`` as a dictionary.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.279924" elapsed="0.001953"/>
+</kw>
+<kw name="Generate Unique Username" owner="TestData">
+<msg time="2026-12-06T16:59:31.282261" level="INFO">${username} = rf572771282sl</msg>
+<var>${username}</var>
+<doc>Returns a new user name (max. 15 characters, letters and digits only).</doc>
+<status status="PASS" start="2026-12-06T16:59:31.282039" elapsed="0.000265"/>
+</kw>
+<kw name="Generate Unique Email" owner="TestData">
+<msg time="2026-12-06T16:59:31.282630" level="INFO">${email} = rf572771282sl@example.com</msg>
+<var>${email}</var>
+<arg>${username}</arg>
+<doc>Returns an e-mail address derived from ``username``.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.282479" elapsed="0.000178"/>
+</kw>
+<kw name="Register a new user" owner="login">
+<kw name="Open Login Dialog" owner="login">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Open Login Dialog Once" owner="login">
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.284769" elapsed="0.016099"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.284430" elapsed="0.016538"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.284123" elapsed="0.016922"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:31.476780" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T16:59:31.476957" level="FAIL">The element 'name=username' should be visible, but it is not.</msg>
+<arg>${LOC_LOGIN_USER}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-12-06T16:59:31.301569" elapsed="0.177475">The element 'name=username' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-12-06T16:59:31.479206" level="INFO">${already_open} = False</msg>
+<var>${already_open}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${LOC_LOGIN_USER}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.301199" elapsed="0.178042"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${already_open}">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.485376" elapsed="0.014602"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.500918" elapsed="0.009325"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.500534" elapsed="0.009821"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.500202" elapsed="0.010249"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:31.511356" level="INFO">Clicking element 'id=menuUser'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.511107" elapsed="0.056365"/>
+</kw>
+<msg time="2026-12-06T16:59:31.567635" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.510646" elapsed="0.057022"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:31.568120" elapsed="0.000046"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:31.568322" elapsed="0.000036"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:31.567785" elapsed="0.000655"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:31.567750" elapsed="0.000752"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.485064" elapsed="0.083498"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.484508" elapsed="0.084116"/>
+</kw>
+<arg>${LOC_USER_MENU}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.484108" elapsed="0.084583"/>
+</kw>
+<status status="PASS" start="2026-12-06T16:59:31.483731" elapsed="0.084998"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:31.479330" elapsed="0.089436"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOGIN_USER}</arg>
+<arg>6s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.568874" elapsed="0.656579"/>
+</kw>
+<doc>Single attempt used by `Open Login Dialog`.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.283832" elapsed="0.941737"/>
+</kw>
+<arg>3x</arg>
+<arg>1s</arg>
+<arg>Open Login Dialog Once</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.283272" elapsed="0.942363"/>
+</kw>
+<doc>Opens the sign-in dialog from the header. Retries, and does not click if the dialog is already open.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.283038" elapsed="0.942670"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:32.227091" elapsed="2.217303"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:34.445838" elapsed="0.239937"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:34.445219" elapsed="0.240779"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:34.444729" elapsed="0.241429"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:34.687705" level="INFO">Clicking element 'css=a.create-new-account'.</msg>
+<msg time="2026-12-06T16:59:35.854830" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T16:59:35.855039" level="FAIL">ElementClickInterceptedException: Message: element click intercepted: Element is not clickable at point (632, 565)
+  (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff72c1e2c85]
+	(No symbol) [0x7ff72c0e4b20]
+	(No symbol) [0x7ff72bf54313]
+	(No symbol) [0x7ff72c765a42]
+	(No symbol) [0x7ff72c76405a]
+	(No symbol) [0x7ff72c761f4f]
+	(No symbol) [0x7ff72c7616e0]
+	(No symbol) [0x7ff72c756362]
+	(No symbol) [0x7ff72c772b4a]
+	(No symbol) [0x7ff72c755da9]
+	(No symbol) [0x7ff72c755d40]
+	(No symbol) [0x7ff72bf88551]
+	(No symbol) [0x7ff72bf6d3f1]
+	(No symbol) [0x7ff72bf6e723]
+	(No symbol) [0x7ff72c646cdf]
+	(No symbol) [0x7ff72c6683b8]
+	(No symbol) [0x7ff72c65ca88]
+	(No symbol) [0x7ff72c30aede]
+	(No symbol) [0x7ff72c0f4003]
+	(No symbol) [0x7ff72c0eebd4]
+	(No symbol) [0x7ff72c0eed64]
+	(No symbol) [0x7ff72c0d796c]
+	(No symbol) [0x7ffcd484dda7]
+	(No symbol) [0x7ffcd4a99c5c]
+</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="FAIL" start="2026-12-06T16:59:34.687276" elapsed="1.170048">ElementClickInterceptedException: Message: element click intercepted: Element is not clickable at point (632, 565)
+  (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff72c1e2c85]
+	(No symbol) [0x7ff72c0e4b20]
+	(No symbol) [0x7ff72bf54313]
+	(No symbol) [0x7ff72c765a42]
+	(No symbol) [0x7ff72c76405a]
+	(No symbol) [0x7ff72c761f4f]
+	(No symbol) [0x7ff72c7616e0]
+	(No symbol) [0x7ff72c756362]
+	(No symbol) [0x7ff72c772b4a]
+	(No symbol) [0x7ff72c755da9]
+	(No symbol) [0x7ff72c755d40]
+	(No symbol) [0x7ff72bf88551]
+	(No symbol) [0x7ff72bf6d3f1]
+	(No symbol) [0x7ff72bf6e723]
+	(No symbol) [0x7ff72c646cdf]
+	(No symbol) [0x7ff72c6683b8]
+	(No symbol) [0x7ff72c65ca88]
+	(No symbol) [0x7ff72c30aede]
+	(No symbol) [0x7ff72c0f4003]
+	(No symbol) [0x7ff72c0eebd4]
+	(No symbol) [0x7ff72c0eed64]
+	(No symbol) [0x7ff72c0d796c]
+	(No symbol) [0x7ffcd484dda7]
+	(No symbol) [0x7ffcd4a99c5c]
+</status>
+</kw>
+<msg time="2026-12-06T16:59:35.857494" level="INFO">${clicked} = False</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:34.686492" elapsed="1.171034"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:35.864019" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.58")&gt;</msg>
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:35.857844" elapsed="0.006220"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:35.864463" level="INFO">Executing JavaScript:
+arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.58")&gt;'</msg>
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-06T16:59:35.864261" elapsed="0.010391"/>
+</kw>
+<status status="PASS" start="2026-12-06T16:59:35.857630" elapsed="0.017099"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:35.857603" elapsed="0.017173"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:32.226789" elapsed="3.648038"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:32.226265" elapsed="3.648623"/>
+</kw>
+<arg>${LOC_CREATE_ACCOUNT}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:32.225889" elapsed="3.649077"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_REG_USER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:35.875111" elapsed="1.048116"/>
+</kw>
+<doc>Navigates from the login dialog to the "Create account" form.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.282808" elapsed="5.640531"/>
+</kw>
+<kw name="Enter New User Details" owner="login">
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:36.924654" elapsed="0.010251"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:36.935096" elapsed="0.025144"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:36.960957" level="INFO">Typing text 'rf572771282sl' into text field 'name=usernameRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:36.960549" elapsed="0.071258"/>
+</kw>
+<arg>name=usernameRegisterPage</arg>
+<arg>${username}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:36.924316" elapsed="0.107593"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.032693" elapsed="0.009969"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.042831" elapsed="0.016176"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.059425" level="INFO">Typing text 'rf572771282sl@example.com' into text field 'name=emailRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.059191" elapsed="0.087750"/>
+</kw>
+<arg>name=emailRegisterPage</arg>
+<arg>${email}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.032362" elapsed="0.114740"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.147891" elapsed="0.010648"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.158710" elapsed="0.015545"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.174668" level="INFO">Typing text 'Shruti1!' into text field 'name=passwordRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.174438" elapsed="0.060194"/>
+</kw>
+<arg>name=passwordRegisterPage</arg>
+<arg>${person}[password]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.147574" elapsed="0.087179"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.235484" elapsed="0.009259"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.244907" elapsed="0.017473"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.263334" level="INFO">Typing text 'Shruti1!' into text field 'name=confirm_passwordRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.262797" elapsed="0.054197"/>
+</kw>
+<arg>name=confirm_passwordRegisterPage</arg>
+<arg>${person}[password]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.235189" elapsed="0.081904"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.317822" elapsed="0.010103"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.328090" elapsed="0.017277"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.346107" level="INFO">Typing text 'Usha' into text field 'name=first_nameRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.345635" elapsed="0.055128"/>
+</kw>
+<arg>name=first_nameRegisterPage</arg>
+<arg>${person}[firstname]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.317528" elapsed="0.083432"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.401829" elapsed="0.010283"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.412344" elapsed="0.022559"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.435315" level="INFO">Typing text 'Srinivasan' into text field 'name=last_nameRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.435083" elapsed="0.073722"/>
+</kw>
+<arg>name=last_nameRegisterPage</arg>
+<arg>${person}[lastname]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.401518" elapsed="0.107387"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.509634" elapsed="0.014084"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.523882" elapsed="0.018233"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.542553" level="INFO">Typing text '11111111' into text field 'name=phone_numberRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.542318" elapsed="0.080935"/>
+</kw>
+<arg>name=phone_numberRegisterPage</arg>
+<arg>${person}[phone_number]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.509341" elapsed="0.114018"/>
+</kw>
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.623745" level="INFO">Selecting options from selection list 'name=countryListboxRegisterPage' by label Albania.</msg>
+<arg>name=countryListboxRegisterPage</arg>
+<arg>${person}[country]</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.623505" elapsed="0.071410"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.695977" elapsed="0.014912"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.711063" elapsed="0.025023"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.736715" level="INFO">Typing text 'Madurai' into text field 'name=cityRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.736364" elapsed="0.070709"/>
+</kw>
+<arg>name=cityRegisterPage</arg>
+<arg>${person}[city]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.695436" elapsed="0.111747"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.807907" elapsed="0.013665"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.821737" elapsed="0.018162"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.840321" level="INFO">Typing text 'Chinnakadai' into text field 'name=addressRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.840087" elapsed="0.066814"/>
+</kw>
+<arg>name=addressRegisterPage</arg>
+<arg>${person}[address]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.807617" elapsed="0.099385"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.907744" elapsed="0.012173"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.920079" elapsed="0.018386"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:37.938917" level="INFO">Typing text 'Tamilnadu' into text field 'name=state_/_province_/_regionRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.938662" elapsed="0.065558"/>
+</kw>
+<arg>name=state_/_province_/_regionRegisterPage</arg>
+<arg>${person}[state]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:37.907448" elapsed="0.096877"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.005043" elapsed="0.013223"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.018433" elapsed="0.019567"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.038412" level="INFO">Typing text '123456' into text field 'name=postal_codeRegisterPage'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.038181" elapsed="0.055290"/>
+</kw>
+<arg>name=postal_codeRegisterPage</arg>
+<arg>${person}[postal_code]</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.004754" elapsed="0.088814"/>
+</kw>
+<kw name="Tick Agreement Checkbox" owner="login">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.094826" level="INFO">Verifying checkbox 'name=i_agree' is selected.</msg>
+<msg time="2026-12-06T16:59:38.251983" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T16:59:38.252163" level="FAIL">Checkbox 'name=i_agree' should have been selected but was not.</msg>
+<arg>${LOC_REG_AGREE}</arg>
+<doc>Verifies checkbox ``locator`` is selected/checked.</doc>
+<status status="FAIL" start="2026-12-06T16:59:38.094540" elapsed="0.158942">Checkbox 'name=i_agree' should have been selected but was not.</status>
+</kw>
+<msg time="2026-12-06T16:59:38.253685" level="INFO">${checked} = False</msg>
+<var>${checked}</var>
+<arg>Checkbox Should Be Selected</arg>
+<arg>${LOC_REG_AGREE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.094040" elapsed="0.159690"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${checked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.260406" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.233")&gt;</msg>
+<var>${element}</var>
+<arg>${LOC_REG_AGREE}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.254184" elapsed="0.006273"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.261098" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.233")&gt;'</msg>
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.260756" elapsed="0.010599"/>
+</kw>
+<status status="PASS" start="2026-12-06T16:59:38.253888" elapsed="0.017608"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:38.253853" elapsed="0.017713"/>
+</if>
+<kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.272173" level="INFO">Verifying checkbox 'name=i_agree' is selected.</msg>
+<arg>${LOC_REG_AGREE}</arg>
+<doc>Verifies checkbox ``locator`` is selected/checked.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.271773" elapsed="0.020475"/>
+</kw>
+<doc>Ticks "I agree" (styled checkbox, so it is clicked via JavaScript if needed) and verifies it is selected.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.093782" elapsed="0.198566"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${LOC_REG_SUBMIT}</arg>
+<arg>${TIMEOUT}</arg>
+<arg>REGISTER button stays disabled - a required field is invalid or empty (see screenshot).</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.292494" elapsed="0.017783"/>
+</kw>
+<kw name="JavaScript Click" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.311033" elapsed="0.013953"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.333001" level="INFO">${element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.236")&gt;</msg>
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.325165" elapsed="0.007886"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:38.333459" level="INFO">Executing JavaScript:
+arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="2cf94c301778a7c110f78d014c060ad5", element="f.4E376947C1D78810CA409073D2EB78EA.d.58787AC506FF9B172D1E8BC90F2D7BDA.e.236")&gt;'</msg>
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.333249" elapsed="0.006594"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.341102" elapsed="0.012172"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.340751" elapsed="0.012615"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.340065" elapsed="0.013370"/>
+</kw>
+<arg>${LOC_REG_SUBMIT}</arg>
+<doc>Clicks an element directly via JavaScript (independent of screen position or overlays).</doc>
+<status status="PASS" start="2026-12-06T16:59:38.310584" elapsed="0.042905"/>
+</kw>
+<arg>${person}</arg>
+<arg>${username}</arg>
+<arg>${email}</arg>
+<doc>Fills in the "Create account" form with the given user details and submits it.</doc>
+<status status="PASS" start="2026-12-06T16:59:36.923580" elapsed="1.429961"/>
+</kw>
+<kw name="Verify User Registration" owner="login">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T16:59:43.354799" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.354265" elapsed="5.000643"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${username}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.355093" elapsed="0.010050"/>
+</kw>
+<arg>${username}</arg>
+<doc>Verifies that the user is logged in after registration.</doc>
+<status status="PASS" start="2026-12-06T16:59:38.353705" elapsed="5.011557"/>
+</kw>
+<kw name="Customer Logs Out" owner="business_keywords">
+<kw name="Logout User" owner="login">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.367279" elapsed="0.009799"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.378021" elapsed="0.008913"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.377658" elapsed="0.009382"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.377333" elapsed="0.009790"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:43.387958" level="INFO">Clicking element 'id=menuUser'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.387723" elapsed="0.034163"/>
+</kw>
+<msg time="2026-12-06T16:59:43.422059" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.387289" elapsed="0.034799"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:43.422415" elapsed="0.000029"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:43.422578" elapsed="0.000037"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:43.422184" elapsed="0.000471"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:43.422160" elapsed="0.000533"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.366970" elapsed="0.055772"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.366392" elapsed="0.056404"/>
+</kw>
+<arg>${LOC_USER_MENU}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.366059" elapsed="0.056803"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_SIGN_OUT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.422983" elapsed="0.010693"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.434897" elapsed="0.007949"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.443650" elapsed="0.008066"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.443313" elapsed="0.008498"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.443051" elapsed="0.008832"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:43.452608" level="INFO">Clicking element 'xpath=//div[@id='loginMiniTitle']//label[contains(.,'Sign out')]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.452392" elapsed="0.031988"/>
+</kw>
+<msg time="2026-12-06T16:59:43.484527" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.452029" elapsed="0.032538"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:43.484872" elapsed="0.000028"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:43.485032" elapsed="0.000031"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:43.484673" elapsed="0.000429"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:43.484646" elapsed="0.000493"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.434667" elapsed="0.050519"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.434242" elapsed="0.050995"/>
+</kw>
+<arg>${LOC_SIGN_OUT}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.433920" elapsed="0.051378"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOGGED_IN_NAME}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.485402" elapsed="0.669726"/>
+</kw>
+<doc>Logs out the currently logged-in user.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.365798" elapsed="0.789479"/>
+</kw>
+<doc>Logs out the customer from the application.</doc>
+<status status="PASS" start="2026-12-06T16:59:43.365465" elapsed="0.789904"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-06T16:59:44.155923" level="INFO">${CUSTOMER_USERNAME} = rf572771282sl</msg>
+<arg>${CUSTOMER_USERNAME}</arg>
+<arg>${username}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.155581" elapsed="0.000386"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-06T16:59:44.156388" level="INFO">${CUSTOMER_PASSWORD} = Shruti1!</msg>
+<arg>${CUSTOMER_PASSWORD}</arg>
+<arg>${person}[password]</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.156115" elapsed="0.000315"/>
+</kw>
+<arg>${USER_DATA}</arg>
+<doc>Registers a new customer using the provided details in register.csv using the person data set user_data_id.</doc>
+<status status="PASS" start="2026-12-06T16:59:31.279389" elapsed="12.877118"/>
+</kw>
+<kw name="Customer Logs In" owner="business_keywords">
+<kw name="Customer Logs In with existing username and password" owner="business_keywords">
+<kw name="Enter Credentials And Submit" owner="login">
+<kw name="Open Login Dialog" owner="login">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Open Login Dialog Once" owner="login">
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.160157" elapsed="0.011900"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.159753" elapsed="0.012438"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.159397" elapsed="0.012905"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:44.517451" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-4.png"&gt;&lt;img src="selenium-screenshot-4.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-06T16:59:44.517630" level="FAIL">The element 'name=username' should be visible, but it is not.</msg>
+<arg>${LOC_LOGIN_USER}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-12-06T16:59:44.173047" elapsed="0.345469">The element 'name=username' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-12-06T16:59:44.518699" level="INFO">${already_open} = False</msg>
+<var>${already_open}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${LOC_LOGIN_USER}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.172533" elapsed="0.346200"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${already_open}">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.520418" elapsed="0.010084"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.531569" elapsed="0.008291"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.531188" elapsed="0.008785"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.530807" elapsed="0.009243"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:44.540815" level="INFO">Clicking element 'id=menuUser'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.540589" elapsed="0.033762"/>
+</kw>
+<msg time="2026-12-06T16:59:44.574529" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.540203" elapsed="0.034371"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:44.574934" elapsed="0.000030"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:44.575099" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:44.574709" elapsed="0.000458"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:44.574675" elapsed="0.000529"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.520094" elapsed="0.055161"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.519573" elapsed="0.055735"/>
+</kw>
+<arg>${LOC_USER_MENU}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.519168" elapsed="0.056196"/>
+</kw>
+<status status="PASS" start="2026-12-06T16:59:44.518841" elapsed="0.056557"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:44.518814" elapsed="0.056614"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOGIN_USER}</arg>
+<arg>6s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.575515" elapsed="0.652136"/>
+</kw>
+<doc>Single attempt used by `Open Login Dialog`.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.159059" elapsed="1.068779"/>
+</kw>
+<arg>3x</arg>
+<arg>1s</arg>
+<arg>Open Login Dialog Once</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.158495" elapsed="1.069469"/>
+</kw>
+<doc>Opens the sign-in dialog from the header. Retries, and does not click if the dialog is already open.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.158106" elapsed="1.069984"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.230098" elapsed="0.012145"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.242421" elapsed="0.021302"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:45.264387" level="INFO">Typing text 'rf572771282sl' into text field 'name=username'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.264009" elapsed="0.044957"/>
+</kw>
+<arg>${LOC_LOGIN_USER}</arg>
+<arg>${username}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.229125" elapsed="0.079990"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.309991" elapsed="0.010514"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.320674" elapsed="0.015513"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:45.336606" level="INFO">Typing text 'Shruti1!' into text field 'name=password'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.336368" elapsed="0.044842"/>
+</kw>
+<arg>${LOC_LOGIN_PASS}</arg>
+<arg>${password}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.309615" elapsed="0.071764"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.382645" elapsed="0.009666"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.393123" elapsed="0.008838"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.392786" elapsed="0.009264"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.392510" elapsed="0.009610"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:45.402821" level="INFO">Clicking element 'xpath=//*[self::button or self::a][translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')='SIGN IN']'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.402620" elapsed="0.034188"/>
+</kw>
+<msg time="2026-12-06T16:59:45.436940" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.402274" elapsed="0.034695"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:45.437253" elapsed="0.000028"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:45.437413" elapsed="0.000047"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:45.437060" elapsed="0.000441"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:45.437036" elapsed="0.000501"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.382374" elapsed="0.055209"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.381917" elapsed="0.055715"/>
+</kw>
+<arg>${LOC_LOGIN_BUTTON}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.381569" elapsed="0.056119"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T16:59:50.438889" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T16:59:45.437791" elapsed="5.001447"/>
+</kw>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<doc>Enters the given username and password into the login form and submits it.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.157709" elapsed="6.281895"/>
+</kw>
+<arg>${CUSTOMER_USERNAME}</arg>
+<arg>${CUSTOMER_PASSWORD}</arg>
+<doc>Logs in a customer with existing credentials.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.157249" elapsed="6.282639"/>
+</kw>
+<kw name="Header Should Show User" owner="login">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>${LOC_LOGGED_IN_NAME}</arg>
+<arg>${username}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.443621" elapsed="0.049840"/>
+</kw>
+<arg>${CUSTOMER_USERNAME}</arg>
+<doc>Verifies that the header shows ``${username}`` as the logged-in user.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.442306" elapsed="0.051427"/>
+</kw>
+<doc>Logs in a customer with registered credentials.</doc>
+<status status="PASS" start="2026-12-06T16:59:44.156873" elapsed="6.337035"/>
+</kw>
+<kw name="Customer Selects And Adds Products To Cart" owner="business_keywords">
+<kw name="Read Csv Rows" owner="TestData">
+<msg time="2026-12-06T16:59:50.497825" level="INFO">${rows} = [{'data_id': 'P_SINGLE', 'position': '1', 'category': 'HEADPHONES', 'product_name_contains': 'BEATS STUDIO'}]</msg>
+<var>${rows}</var>
+<arg>products.csv</arg>
+<arg>${product_set_id}</arg>
+<doc>Returns all rows (list of dictionaries) of ``file_name`` whose ``data_id`` matches.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.496592" elapsed="0.001326"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-06T16:59:50.498922" level="INFO">${expected} = []</msg>
+<var>${expected}</var>
+<doc>Creates and returns a list containing the given items.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.498246" elapsed="0.000753"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Open Category" owner="catalog">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:50.501106" level="INFO">Executing JavaScript:
+window.location.hash = '#/';
+Without any arguments.</msg>
+<arg>window.location.hash = '#/';</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.500744" elapsed="0.009227"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.511932" elapsed="0.017078"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.511077" elapsed="0.018045"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.510349" elapsed="0.018861"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-12-06T16:59:50.529733" level="INFO">${locator} = id=headphonesImg</msg>
+<var>${locator}</var>
+<arg>${TPL_CATEGORY_TILE}</arg>
+<arg>CATEGORY</arg>
+<arg>${category.lower()}</arg>
+<doc>Replaces `search_for` in the given `string` with `replace_with`.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.529385" elapsed="0.000384"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.531181" elapsed="0.011632"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.543977" elapsed="0.008963"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.543500" elapsed="0.009554"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.543071" elapsed="0.010067"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:50.554010" level="INFO">Clicking element 'id=headphonesImg'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.553752" elapsed="0.038018"/>
+</kw>
+<msg time="2026-12-06T16:59:50.591952" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.553312" elapsed="0.038681"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:50.592461" elapsed="0.000040"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:50.592638" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:50.592206" elapsed="0.000498"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:50.592134" elapsed="0.000607"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.530829" elapsed="0.061961"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.530312" elapsed="0.062531"/>
+</kw>
+<arg>${locator}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.529948" elapsed="0.062962"/>
+</kw>
+<arg>${row}[category]</arg>
+<doc>Goes to the start page (without reloading, so the login is kept) and opens a product category (SPEAKERS, TABLETS, HEADPHONES, LAPTOPS, MICE).</doc>
+<status status="PASS" start="2026-12-06T16:59:50.499940" elapsed="0.093096"/>
+</kw>
+<kw name="Open Product" owner="catalog">
+<kw name="Replace String" owner="String">
+<msg time="2026-12-06T16:59:50.594488" level="INFO">${locator} = xpath=//a[contains(@class,'productName')][contains(translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'BEATS STUDIO')]</msg>
+<var>${locator}</var>
+<arg>${TPL_PRODUCT_LINK}</arg>
+<arg>NAME</arg>
+<arg>${name_part.upper()}</arg>
+<doc>Replaces `search_for` in the given `string` with `replace_with`.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.593919" elapsed="0.000623"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.596072" elapsed="1.589284"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.186213" elapsed="0.248410"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.185876" elapsed="0.249005"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.185580" elapsed="0.249524"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:52.437218" level="INFO">Clicking element 'xpath=//a[contains(@class,'productName')][contains(translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'BEATS STUDIO')]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.436556" elapsed="0.074468"/>
+</kw>
+<msg time="2026-12-06T16:59:52.511171" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.435519" elapsed="0.075681"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:52.511521" elapsed="0.000031"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:52.511685" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:52.511310" elapsed="0.000445"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:52.511283" elapsed="0.000510"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.595690" elapsed="1.916153"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.595182" elapsed="1.916716"/>
+</kw>
+<arg>${locator}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.594810" elapsed="1.917152"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_PRODUCT_TITLE}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:52.512072" elapsed="1.932157"/>
+</kw>
+<arg>${row}[product_name_contains]</arg>
+<doc>Opens the product whose name contains ``${name_part}`` (case-insensitive) from the open category.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.593533" elapsed="3.850888"/>
+</kw>
+<kw name="Add Open Product To Cart" owner="catalog">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:54.454836" level="INFO">${title} = BEATS STUDIO 2 OVER-EAR MATTE BLACK HEADPHONES</msg>
+<var>${title}</var>
+<arg>${LOC_PRODUCT_TITLE}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.445518" elapsed="0.009364"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.456302" elapsed="0.012022"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.469204" elapsed="0.232703"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.468858" elapsed="0.233158"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.468540" elapsed="0.233563"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:54.703141" level="INFO">Clicking element 'name=save_to_cart'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.702836" elapsed="0.040187"/>
+</kw>
+<msg time="2026-12-06T16:59:54.743172" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.702322" elapsed="0.040880"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:54.743507" elapsed="0.000030"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:54.743690" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:54.743299" elapsed="0.000465"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:54.743274" elapsed="0.000530"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.455996" elapsed="0.287860"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.455470" elapsed="0.288469"/>
+</kw>
+<arg>${LOC_ADD_TO_CART}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.455084" elapsed="0.288922"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.744878" elapsed="0.008971"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.744482" elapsed="0.009462"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.744158" elapsed="0.009856"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T16:59:59.754956" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.754150" elapsed="5.001183"/>
+</kw>
+<return>
+<value>${title}</value>
+<status status="PASS" start="2026-12-06T16:59:59.755704" elapsed="0.000266"/>
+</return>
+<doc>Presses ADD TO CART on the product page and returns the product title.</doc>
+<status status="PASS" start="2026-12-06T16:59:54.444926" elapsed="5.311620"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${expected}</arg>
+<arg>${row}[product_name_contains]</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.757347" elapsed="0.001053"/>
+</kw>
+<var name="${row}">{'data_id': 'P_SINGLE', 'position': '1', 'category': 'HEADPHONES', 'product_name_contains': 'BEATS STUDIO'}</var>
+<status status="PASS" start="2026-12-06T16:59:50.499584" elapsed="9.259113"/>
+</iter>
+<var>${row}</var>
+<value>@{rows}</value>
+<status status="PASS" start="2026-12-06T16:59:50.499178" elapsed="9.259842"/>
+</for>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-06T16:59:59.761711" level="INFO">${SELECTED_PRODUCTS} = ['BEATS STUDIO']</msg>
+<arg>${SELECTED_PRODUCTS}</arg>
+<arg>${expected}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.759987" elapsed="0.001899"/>
+</kw>
+<arg>${PRODUCT_SET}</arg>
+<doc>For every product of product set ``${product_set_id}`` (products.csv): opens its category,
+selects the product and adds it to the cart. The selection is remembered for
+`Shopping Cart Contains Exactly The Selected Products`.</doc>
+<status status="PASS" start="2026-12-06T16:59:50.495814" elapsed="9.266338"/>
+</kw>
+<kw name="Shopping Cart Contains Exactly The Selected Products" owner="business_keywords">
+<kw name="Open Shopping Cart" owner="cart">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.768285" elapsed="0.037106"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.807507" elapsed="0.016559"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.806831" elapsed="0.017399"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.806168" elapsed="0.018201"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T16:59:59.825660" level="INFO">Clicking element 'id=menuCart'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.825303" elapsed="0.040971"/>
+</kw>
+<msg time="2026-12-06T16:59:59.866415" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.824649" elapsed="0.041794"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:59.866737" elapsed="0.000027"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T16:59:59.866899" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T16:59:59.866538" elapsed="0.000427"/>
+</branch>
+<status status="PASS" start="2026-12-06T16:59:59.866512" elapsed="0.000491"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.767328" elapsed="0.099724"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.765876" elapsed="0.101231"/>
+</kw>
+<arg>${LOC_CART_ICON}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.764865" elapsed="0.102303"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_CHECKOUT_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.867287" elapsed="0.724916"/>
+</kw>
+<doc>Opens the shopping cart page via the cart icon.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.764012" elapsed="0.828337"/>
+</kw>
+<kw name="Cart Should Match Expected Names" owner="cart">
+<for flavor="IN">
+<iter>
+<kw name="Replace String" owner="String">
+<msg time="2026-12-06T17:00:00.594087" level="INFO">${locator} = xpath=//table//*[contains(translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'BEATS STUDIO')]</msg>
+<var>${locator}</var>
+<arg>${TPL_CART_PRODUCT_TEXT}</arg>
+<arg>NAME</arg>
+<arg>${part.upper()}</arg>
+<doc>Replaces `search_for` in the given `string` with `replace_with`.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.593662" elapsed="0.000503"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<arg>Product '${part}' not found in the shopping cart</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.594454" elapsed="0.009586"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-06T17:00:00.604914" level="INFO">Product 'BEATS STUDIO' from '['BEATS STUDIO']' found in the shopping cart</msg>
+<arg>Product '${part}' from '${expected_parts}' found in the shopping cart</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.604457" elapsed="0.000546"/>
+</kw>
+<var name="${part}">BEATS STUDIO</var>
+<status status="PASS" start="2026-12-06T17:00:00.593464" elapsed="0.011598"/>
+</iter>
+<var>${part}</var>
+<value>@{expected_parts}</value>
+<status status="PASS" start="2026-12-06T17:00:00.593197" elapsed="0.011947"/>
+</for>
+<arg>${SELECTED_PRODUCTS}</arg>
+<doc>Every expected name part must appear in the cart table. If the cart shows REMOVE links,
+their number must equal the number of expected products (no additional items).</doc>
+<status status="PASS" start="2026-12-06T17:00:00.592701" elapsed="0.012539"/>
+</kw>
+<doc>Opens the shopping cart and verifies that exactly the selected products - no more, no fewer - are in it.</doc>
+<status status="PASS" start="2026-12-06T16:59:59.763030" elapsed="0.842286"/>
+</kw>
+<kw name="Customer Proceeds to Payment" owner="business_keywords">
+<kw name="Header Should Show User" owner="login">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>${LOC_LOGGED_IN_NAME}</arg>
+<arg>${username}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.607270" elapsed="0.011220"/>
+</kw>
+<arg>${CUSTOMER_USERNAME}</arg>
+<doc>Verifies that the header shows ``${username}`` as the logged-in user.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.606862" elapsed="0.011771"/>
+</kw>
+<kw name="Press Checkout" owner="cart">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.620579" elapsed="0.014581"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.636399" elapsed="0.011631"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.635904" elapsed="0.012244"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.635452" elapsed="0.012775"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:00.649025" level="INFO">Clicking element 'id=checkOutButton'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.648798" elapsed="0.044785"/>
+</kw>
+<msg time="2026-12-06T17:00:00.693781" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.648394" elapsed="0.045420"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:00.694162" elapsed="0.000042"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:00.694422" elapsed="0.000047"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:00.693926" elapsed="0.000616"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:00.693899" elapsed="0.000707"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.620197" elapsed="0.074493"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.619621" elapsed="0.075169"/>
+</kw>
+<arg>${LOC_CHECKOUT_BUTTON}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.619243" elapsed="0.075650"/>
+</kw>
+<doc>Presses CHECKOUT on the cart page.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.618871" elapsed="0.076114"/>
+</kw>
+<kw name="Confirm Shipping Details" owner="checkout">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_NEXT_BUTTON}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.696314" elapsed="2.065260"/>
+</kw>
+<msg time="2026-12-06T17:00:02.761764" level="INFO">${present} = True</msg>
+<var>${present}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${LOC_NEXT_BUTTON}</arg>
+<arg>8s</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.695757" elapsed="2.066051"/>
+</kw>
+<if>
+<branch type="IF" condition="${present}">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.763877" elapsed="0.012110"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.777084" elapsed="0.009920"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.776642" elapsed="0.010516"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.776200" elapsed="0.011099"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:02.788630" level="INFO">Clicking element 'xpath=//*[@id='next_btn' or ((self::button or self::a) and translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')='NEXT')]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.788254" elapsed="0.382757"/>
+</kw>
+<msg time="2026-12-06T17:00:03.171171" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.787576" elapsed="0.383632"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:03.171562" elapsed="0.000034"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:03.171785" elapsed="0.000030"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:03.171328" elapsed="0.000534"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:03.171300" elapsed="0.000604"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.763423" elapsed="0.408535"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.762731" elapsed="0.409287"/>
+</kw>
+<arg>${LOC_NEXT_BUTTON}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T17:00:02.762206" elapsed="0.409876"/>
+</kw>
+<status status="PASS" start="2026-12-06T17:00:02.761947" elapsed="0.410174"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<arg>NEXT button not found - continuing with payment options.</arg>
+<arg>WARN</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:03.172317" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:03.172155" elapsed="0.000231"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:02.761914" elapsed="0.410506"/>
+</if>
+<doc>Accepts the pre-filled shipping details with NEXT. If no NEXT button appears within 8 seconds,
+a warning is logged and the test continues with the payment options.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.695279" elapsed="2.477193"/>
+</kw>
+<kw name="Give Payment Details" owner="checkout">
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.173599" elapsed="0.011033"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.184806" elapsed="0.015353"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:03.200597" level="INFO">Typing text 'rf572771282sl' into text field 'name=safepay_username'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.200345" elapsed="0.061569"/>
+</kw>
+<arg>${LOC_SAFEPAY_USER}</arg>
+<arg>${username}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.173282" elapsed="0.088741"/>
+</kw>
+<kw name="Safe Input Text" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.262830" elapsed="0.011009"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.274011" elapsed="0.015876"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:03.290309" level="INFO">Typing text 'Shruti1!' into text field 'name=safepay_password'.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.290073" elapsed="0.059271"/>
+</kw>
+<arg>${LOC_SAFEPAY_PASS}</arg>
+<arg>${password}</arg>
+<doc>Waits for a field, clears it and types ``${text}``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.262470" elapsed="0.086972"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-06T17:00:03.349935" level="INFO">Payment details entered for user: rf572771282sl Shruti1!</msg>
+<arg>Payment details entered for user: ${username} ${password}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.349627" elapsed="0.000360"/>
+</kw>
+<arg>${CUSTOMER_USERNAME}</arg>
+<arg>${CUSTOMER_PASSWORD}</arg>
+<doc>Enters the payment details and submits the payment.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.172625" elapsed="0.177427"/>
+</kw>
+<doc>Proceeds to the payment page after adding products to the cart.</doc>
+<status status="PASS" start="2026-12-06T17:00:00.605716" elapsed="2.744393"/>
+</kw>
+<kw name="Customer Completes the Payment" owner="business_keywords">
+<kw name="Press Pay Now" owner="checkout">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.351763" elapsed="0.014503"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.367377" elapsed="0.008376"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.367003" elapsed="0.008896"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.366557" elapsed="0.009460"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:03.377125" level="INFO">Clicking element 'xpath=//*[@id='pay_now_btn_SAFEPAY' or ((self::button or self::a) and contains(translate(normalize-space(.),'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),'PAY NOW'))]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.376823" elapsed="0.041957"/>
+</kw>
+<msg time="2026-12-06T17:00:03.418909" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.376276" elapsed="0.042662"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:03.419225" elapsed="0.000029"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:03.419383" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:03.419029" elapsed="0.000421"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:03.419005" elapsed="0.000480"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.351493" elapsed="0.068037"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.351105" elapsed="0.068499"/>
+</kw>
+<arg>${LOC_PAY_NOW_BUTTON}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.350833" elapsed="0.068829"/>
+</kw>
+<doc>Press payment button</doc>
+<status status="PASS" start="2026-12-06T17:00:03.350606" elapsed="0.069106"/>
+</kw>
+<kw name="Verify Order Confirmation" owner="checkout">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${TXT_ORDER_THANKS}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.420131" elapsed="0.681248"/>
+</kw>
+<doc>Verifies that the order has been confirmed.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.419870" elapsed="0.681609"/>
+</kw>
+<doc>Completes the payment process and verifies the order confirmation.</doc>
+<status status="PASS" start="2026-12-06T17:00:03.350341" elapsed="0.751196"/>
+</kw>
+<kw name="Customer Logs Out" owner="business_keywords">
+<kw name="Logout User" owner="login">
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.103390" elapsed="0.009837"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.114083" elapsed="0.008637"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.113745" elapsed="0.009066"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.113442" elapsed="0.009438"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:04.123563" level="INFO">Clicking element 'id=menuUser'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.123367" elapsed="0.030552"/>
+</kw>
+<msg time="2026-12-06T17:00:04.154051" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.123017" elapsed="0.031062"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:04.154367" elapsed="0.000030"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:04.154526" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:04.154171" elapsed="0.000421"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:04.154147" elapsed="0.000480"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.103109" elapsed="0.051565"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.102662" elapsed="0.052063"/>
+</kw>
+<arg>${LOC_USER_MENU}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.102372" elapsed="0.052410"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOC_SIGN_OUT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.154883" elapsed="0.246309"/>
+</kw>
+<kw name="Safe Click" owner="browser">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click When Ready" owner="browser">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.402789" elapsed="0.011268"/>
+</kw>
+<kw name="Wait For Page Idle" owner="browser">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.415034" elapsed="0.008947"/>
+</kw>
+<arg>Wait Until Element Is Not Visible</arg>
+<arg>${LOC_LOADER}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.414655" elapsed="0.009430"/>
+</kw>
+<doc>Waits until the loading animation of the single-page app has disappeared.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.414309" elapsed="0.009862"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:00:04.424997" level="INFO">Clicking element 'xpath=//div[@id='loginMiniTitle']//label[contains(.,'Sign out')]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.424760" elapsed="0.034241"/>
+</kw>
+<msg time="2026-12-06T17:00:04.459182" level="INFO">${clicked} = True</msg>
+<var>${clicked}</var>
+<arg>Click Element</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.424338" elapsed="0.034883"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${clicked}">
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<var>${element}</var>
+<arg>${locator}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:04.459564" elapsed="0.000034"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<arg>arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${element}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="NOT RUN" start="2026-12-06T17:00:04.459762" elapsed="0.000034"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T17:00:04.459343" elapsed="0.000496"/>
+</branch>
+<status status="PASS" start="2026-12-06T17:00:04.459309" elapsed="0.000586"/>
+</if>
+<arg>${locator}</arg>
+<doc>Single click attempt used by `Safe Click`.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.402430" elapsed="0.057546"/>
+</kw>
+<arg>3x</arg>
+<arg>2s</arg>
+<arg>Click When Ready</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.401851" elapsed="0.058215"/>
+</kw>
+<arg>${LOC_SIGN_OUT}</arg>
+<doc>Clicks an element once it is visible and not covered by the loader. Retries up to 3 times.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.401431" elapsed="0.058739"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${LOC_LOGGED_IN_NAME}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.460297" elapsed="0.699902"/>
+</kw>
+<doc>Logs out the currently logged-in user.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.102130" elapsed="1.058237"/>
+</kw>
+<doc>Logs out the customer from the application.</doc>
+<status status="PASS" start="2026-12-06T17:00:04.101807" elapsed="1.058673"/>
+</kw>
+<kw name="The Shop is Closed" owner="business_keywords" type="TEARDOWN">
+<kw name="Close Application" owner="browser">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-06T17:00:05.161573" elapsed="2.259423"/>
+</kw>
+<doc>Closes the browser and ends the session.</doc>
+<status status="PASS" start="2026-12-06T17:00:05.161275" elapsed="2.259861"/>
+</kw>
+<doc>Closes the application.</doc>
+<status status="PASS" start="2026-12-06T17:00:05.160926" elapsed="2.260294"/>
+</kw>
+<tag>purchase</tag>
+<tag>scenario1</tag>
+<status status="PASS" start="2026-12-06T16:59:27.781840" elapsed="39.639635"/>
+</test>
+<doc>Scenario 1: register a new customer, log in, buy ONE product, log out.</doc>
+<status status="PASS" start="2026-12-06T16:59:27.363422" elapsed="40.059040"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">purchase</stat>
+<stat pass="1" fail="0" skip="0">scenario1</stat>
+</tag>
+<suite>
+<stat name="Test1 singleproduct" id="s1" pass="1" fail="0" skip="0">Test1 singleproduct</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
