@@ -32,7 +32,7 @@ Only use keywords from `docs/index.html` -> "Business keywords". Add data by add
 (e.g. a new product set `P_FIVE` in `products.csv`) and pass its ID to the keyword.
 
 ## Existing customer for Scenario 2
-Scenario 2 logs in with the fixed customer from `data/existing_users.csv` and registers nobody.
+Scenario 2 logs in with the fixed customer from `data/register.csv` and registers nobody.
 .
 
 ## Repeatability
